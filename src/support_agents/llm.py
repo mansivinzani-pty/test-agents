@@ -11,7 +11,30 @@ from pydantic_ai.models import Model
 from .config import MODEL
 
 
+def has_nht_profile(key: str) -> bool:
+    try:
+        from protegrity_agent_sdk import nht
+
+        cfg = nht.load_config()
+        cfg.agent(key)
+        return True
+    except Exception:
+        return False
+
+
 def make_model(key: str) -> Model | str:
+    if has_nht_profile(key):
+        from anthropic import AsyncAnthropic
+        from protegrity_agent_sdk import nht
+        from pydantic_ai.models.anthropic import AnthropicModel
+        from pydantic_ai.providers.anthropic import AnthropicProvider
+
+        client = AsyncAnthropic(**nht.anthropic_client_kwargs(async_client=True), max_retries=0)
+        return AnthropicModel(
+            os.environ.get("GATEWAY_MODEL", "claude-haiku-4-5"),
+            provider=AnthropicProvider(anthropic_client=client),
+        )
+
     identity = os.environ.get(f"AGENT_IDENTITY_{key.upper()}")
     if not identity:
         return MODEL

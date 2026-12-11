@@ -1,0 +1,19 @@
+[nht]
+gateway_url = https://<ppc-gateway-fqdn>/pty/ai-gateway/v1
+# ca_bundle = /abs/path/to/ppc-ca.crt
+
+[agent.order]
+config = /abs/path/to/keys/pty-nhi-<order_principal_id>.json
+key = /abs/path/to/keys/pty-nhi-<order_principal_id>-key.pem
+
+[agent.faq]
+config = /abs/path/to/keys/pty-nhi-<faq_principal_id>.json
+key = /abs/path/to/keys/pty-nhi-<faq_principal_id>-key.pem
+
+[agent.summary]
+config = /abs/path/to/keys/pty-nhi-<summary_principal_id>.json
+key = /abs/path/to/keys/pty-nhi-<summary_principal_id>-key.pem
+
+[agent.sentiment]
+config = /abs/path/to/keys/pty-nhi-<sentiment_principal_id>.json
+key = /abs/path/to/keys/pty-nhi-<sentiment_principal_id>-key.pem
