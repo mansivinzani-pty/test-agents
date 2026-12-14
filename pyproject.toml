@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Four simple Pydantic AI support-desk agents"
 requires-python = ">=3.11"
 dependencies = [
-    "pydantic-ai-slim[google,anthropic]>=1.0",
+    "pydantic-ai-slim[google,anthropic,openai]>=1.0",
 ]
 
 [dependency-groups]
